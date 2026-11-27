@@ -74,4 +74,4 @@ include_config_on_deploy = true
 automatically_update_urls_on_dev = true
 
 [sidekick]
-extensions_summary = "ze [sidekick.extensions_summary]: must NOT have fewer than 12 characters"
+extensions_summary = "Manage product promotions, configure promotional messages, and create quantity-based discounts"
