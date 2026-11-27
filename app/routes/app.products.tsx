@@ -213,7 +213,7 @@ export default function ProductsPage() {
           </s-paragraph>
         )}
 
-        {products.map((item: any) => (
+        {products.map((item) => (
           <s-box
             key={item.node.id}
             padding="base"

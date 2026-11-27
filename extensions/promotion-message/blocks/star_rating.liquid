@@ -1,13 +1,28 @@
 
 {% assign promotion_message = product.metafields.custom.promotion_message.value %}
 
-{% if promotion_message != blank %}
-  <div class="promotion-message" style="color: {{ block.settings.text_colour }}; background: {{ block.settings.background_colour }};">
-    {{ promotion_message | escape }}
+<div class="promotion-message-wrapper">
+  <div class="promotion-stars">
+    <span>Ratings:</span>
+    ★★★★★
   </div>
-{% endif %}
+
+  {% if promotion_message != blank %}
+    <div
+      class="promotion-message"
+      style="color: {{ block.settings.text_colour }}; background: {{ block.settings.background_colour }};"
+    >
+      {{ promotion_message | escape }}
+    </div>
+  {% endif %}
+</div>
 
 <style>
+  .promotion-stars {
+    margin: 12px 0;
+    text-align: center;
+  }
+
   .promotion-message {
     padding: 12px 16px;
     margin: 12px 0;
