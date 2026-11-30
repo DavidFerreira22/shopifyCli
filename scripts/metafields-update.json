@@ -1,0 +1,11 @@
+{
+  "metafields": [
+    {
+      "ownerId": "gid://shopify/Product/COLOCA_O_ID",
+      "namespace": "custom",
+      "key": "promotion_message",
+      "type": "single_line_text_field",
+      "value": "Mensagem promocional de teste"
+    }
+  ]
+}

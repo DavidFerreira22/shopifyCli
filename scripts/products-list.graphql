@@ -1,0 +1,21 @@
+query GetProducts {
+  products(first: 10) {
+    edges {
+      node {
+        id
+        title
+        status
+        featuredImage {
+          url
+        }
+        metafield(namespace: "custom", key: "promotion_message") {
+          value
+        }
+      }
+    }
+    pageInfo {
+      hasNextPage
+      endCursor
+    }
+  }
+}

@@ -17,7 +17,13 @@
     "prisma": "prisma",
     "graphql-codegen": "graphql-codegen",
     "vite": "vite",
-    "typecheck": "react-router typegen && tsc --noEmit"
+    "typecheck": "react-router typegen && tsc --noEmit",
+    "products:list": "node scripts/products-list.js",
+    "products:update": "node scripts/products-update.js",
+    "metafields:update": "node scripts/metafields-update.js",
+    "products:export": "node scripts/products-export.js",
+    "orders:list": "node scripts/orders-list.js",
+    "collections:create": "node scripts/collections-create.js"
   },
   "type": "module",
   "engines": {
