@@ -53,13 +53,13 @@ export default function OrdersPage() {
         <s-grid gridTemplateColumns="repeat(2, minmax(0, 1fr))" gap="base">
           <s-grid-item>
             <s-box padding="base" borderWidth="base" borderRadius="base">
-              <s-text color="secondary">Encomendas recebidas</s-text>
+              <s-text color="subdued">Encomendas recebidas</s-text>
               <s-heading>{orders.length}</s-heading>
             </s-box>
           </s-grid-item>
           <s-grid-item>
             <s-box padding="base" borderWidth="base" borderRadius="base">
-              <s-text color="secondary">Limite de consulta</s-text>
+              <s-text color="subdued">Limite de consulta</s-text>
               <s-heading>20</s-heading>
             </s-box>
           </s-grid-item>

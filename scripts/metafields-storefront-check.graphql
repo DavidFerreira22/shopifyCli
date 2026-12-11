@@ -1,0 +1,15 @@
+query {
+  metafieldDefinitions(first: 100, ownerType: PRODUCT) {
+    nodes {
+      name
+      namespace
+      key
+      type {
+        name
+      }
+      access {
+        storefront
+      }
+    }
+  }
+}

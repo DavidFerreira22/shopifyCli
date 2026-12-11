@@ -1,0 +1,10 @@
+query {
+  shopifyFunctions(first: 50) {
+    nodes {
+      id
+      title
+      apiType
+      apiVersion
+    }
+  }
+}

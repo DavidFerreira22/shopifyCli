@@ -213,7 +213,15 @@ export default function ProductsPage() {
           </s-paragraph>
         )}
 
-        {products.map((item) => (
+        {products.map((item: {
+          node: {
+            id: string;
+            title: string;
+            status: string;
+            featuredImage?: { url: string } | null;
+            metafield?: { value: string } | null;
+          };
+        }) => (
           <s-box
             key={item.node.id}
             padding="base"
@@ -221,14 +229,14 @@ export default function ProductsPage() {
             borderRadius="base"
           >
             <s-stack direction="block" gap="base">
-              <s-stack direction="inline" gap="base" align="center">
+              <s-stack direction="inline" gap="base" alignItems="center">
                 {item.node.featuredImage?.url && (
                   <s-image
                     src={item.node.featuredImage.url}
                     alt={item.node.title}
                     aspectRatio="1"
                     objectFit="contain"
-                    inlineSize="64px"
+                    inlineSize="auto"
                   />
                 )}
 

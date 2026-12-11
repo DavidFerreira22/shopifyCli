@@ -1,0 +1,53 @@
+query {
+  products(first: 100) {
+    pageInfo {
+      hasNextPage
+      endCursor
+    }
+    nodes {
+      id
+      title
+      status
+      vendor
+      productType
+      tags
+      featuredImage {
+        url
+      }
+      variants(first: 100) {
+        nodes {
+          id
+          sku
+          price
+          selectedOptions {
+            name
+            value
+          }
+        }
+      }
+      collections(first: 20) {
+        nodes {
+          id
+          title
+        }
+      }
+      metafields(identifiers: [
+        {namespace: "custom", key: "categoria"},
+        {namespace: "custom", key: "composicao"},
+        {namespace: "custom", key: "condicao"},
+        {namespace: "custom", key: "cor"},
+        {namespace: "custom", key: "cuidados_extra"},
+        {namespace: "custom", key: "estacao"},
+        {namespace: "custom", key: "genero"},
+        {namespace: "custom", key: "referencia"},
+        {namespace: "custom", key: "subcategoria"},
+        {namespace: "custom", key: "tema"}
+      ]) {
+        namespace
+        key
+        value
+        type
+      }
+    }
+  }
+}

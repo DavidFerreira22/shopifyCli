@@ -7,7 +7,7 @@
     "properties": {
       "functionId": {
         "mapTo": "param",
-        "matchValue": "YOUR_DISCOUNT_FUNCTION_ID"
+        "matchValue": "01a23c8b-a69f-7b7c-b22d-d7d0a396fefe"
       }
     }
   },
