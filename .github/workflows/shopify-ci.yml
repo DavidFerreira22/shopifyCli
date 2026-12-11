@@ -137,12 +137,16 @@ jobs:
           docker pull "$IMAGE"
           echo "IMAGE=$IMAGE" >> "$GITHUB_ENV"
 
-      - name: Load image into kind
+      - name: Deploy to kind
         run: |
-          docker save "$IMAGE" -o /tmp/shopify-app.tar
-          kind load image-archive /tmp/shopify-app.tar --name infra-lab
-          rm -f /tmp/shopify-app.tar
-      
+          kubectl set image deployment/shopify-app \
+            shopify-app="$IMAGE" \
+            -n staging
+
+          kubectl rollout status deployment/shopify-app \
+            -n staging \
+            --timeout=180s
+            
       - name: Update Kubernetes Deployment
         run: |
           kubectl set image deployment/shopify-app \
