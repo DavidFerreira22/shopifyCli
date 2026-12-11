@@ -99,8 +99,7 @@ jobs:
 
     if: >-
       github.event_name == 'workflow_dispatch' &&
-      inputs.deploy_staging == true &&
-      vars.SQLITE_PERSISTENCE_READY == 'true'
+      inputs.deploy_staging == true
 
     timeout-minutes: 10
 
