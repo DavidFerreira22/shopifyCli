@@ -8,6 +8,12 @@ on:
     branches:
       - main
   workflow_dispatch:
+    inputs:
+      deploy_staging:
+        description: "Deploy da aplicação no Kubernetes staging"
+        required: true
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -73,7 +79,7 @@ jobs:
         with:
           images: ${{ env.IMAGE_NAME }}
           tags: |
-            type=sha
+            type=sha,format=long
             type=raw,value=latest,enable={{is_default_branch}}
 
       - name: Build and push
@@ -85,3 +91,74 @@ jobs:
           labels: ${{ steps.meta.outputs.labels }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
+
+  deploy:
+    name: Deploy to local Kubernetes
+    runs-on: [self-hosted, macOS, ARM64]
+    needs: docker
+
+    if: >-
+      github.event_name == 'workflow_dispatch' &&
+      inputs.deploy_staging == true &&
+      vars.SQLITE_PERSISTENCE_READY == 'true'
+
+    timeout-minutes: 10
+
+    permissions:
+      contents: read
+      packages: read
+
+    steps:
+      - name: Verify local Kubernetes context
+        run: |
+          echo "Checking Kubernetes context..."
+
+          CONTEXT=$(kubectl config current-context)
+
+          if [ "$CONTEXT" != "kind-infra-lab" ]; then
+            echo "Wrong Kubernetes context: $CONTEXT"
+            exit 1
+          fi
+
+          kubectl get nodes
+          kubectl get deployment shopify-app -n staging
+
+      - name: Login to GHCR
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "$GH_TOKEN" | docker login ghcr.io \
+            -u "${{ github.actor }}" \
+            --password-stdin
+
+      - name: Pull Docker image
+        run: |
+          IMAGE="ghcr.io/davidferreira22/shopifycli:sha-${GITHUB_SHA}"
+
+          docker pull "$IMAGE"
+          echo "IMAGE=$IMAGE" >> "$GITHUB_ENV"
+
+      - name: Load image into kind
+        run: |
+          kind load docker-image "$IMAGE" --name infra-lab
+
+      - name: Update Kubernetes Deployment
+        run: |
+          kubectl set image deployment/shopify-app \
+            shopify-app="$IMAGE" \
+            -n staging
+
+      - name: Wait for rollout
+        run: |
+          kubectl rollout status deployment/shopify-app \
+            -n staging \
+            --timeout=180s
+
+      - name: Verify deployment
+        run: |
+          kubectl get pods -n staging -o wide
+          kubectl get deployment shopify-app -n staging
+
+      - name: Logout from GHCR
+        if: always()
+        run: docker logout ghcr.io
