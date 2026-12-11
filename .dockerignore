@@ -1,3 +1,15 @@
+node_modules
+.git
+.github
 .cache
 build
-node_modules
+.env
+.env.*
+!.env.example
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+*.pem
+*.key
+.DS_Store
