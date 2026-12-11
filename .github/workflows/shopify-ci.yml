@@ -97,9 +97,7 @@ jobs:
     runs-on: [self-hosted, macOS, ARM64]
     needs: docker
 
-    if: >-
-      github.event_name == 'workflow_dispatch' &&
-      inputs.deploy_staging == true
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
 
     timeout-minutes: 10
 
