@@ -76,6 +76,23 @@ module.exports = {
       ],
     },
 
+    // Node scripts
+    {
+      files: ["scripts/**/*.js"],
+      env: {
+        node: true,
+      },
+    },
+    // Intentional pagination loops
+    {
+      files: [
+        "scripts/products-list.js",
+        "scripts/products-export.js",
+      ],
+      rules: {
+        "no-constant-condition": ["error", { checkLoops: false }],
+      },
+    },
     // Node
     {
       files: [
